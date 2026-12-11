@@ -1,0 +1,15 @@
+[package]
+name = "pqc-auth-lab"
+version = "0.1.0"
+edition = "2021"
+description = "A local lab for post-quantum TLS and JWT compatibility with Spring Security"
+license = "MIT"
+repository = "https://github.com/NowHappy/pqc-auth-lab"
+publish = false
+
+[dependencies]
+rustls = "=0.23.48"
+rcgen = "0.14"
+serde_json = "1"
+base64 = "0.22"
+tiny_http = "0.12"

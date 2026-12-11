@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PQC Auth Lab · Authentication migration experiments</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="PQC Auth Lab home"
+        ><span class="mark">P/</span><span>PQC<br /><b>AUTH LAB</b></span></a
+      >
+      <div class="nav-label">MIGRATION EXPERIMENTS</div>
+      <nav>
+        <a href="#overview" class="active">◈ <span>Overview</span></a
+        ><a href="#interop">⇥ <span>Spring compatibility</span></a
+        ><a href="#transport">⇄ <span>TLS comparison</span></a
+        ><a href="#tokens">⌘ <span>Token signatures</span></a
+        ><a href="#checks">✓ <span>Rejection checks</span></a>
+      </nav>
+      <div class="side-bottom">
+        <span class="dot"></span> LOCAL LAB<br />
+        <p>Rust + Spring Security<br />Fictional users · Local connections</p>
+        <span class="version">LOCAL PROTOTYPE</span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <span>Authentication lab <span class="slash">/</span> Post-quantum migration</span
+        ><span class="pill" id="health">Connecting to lab</span>
+      </header>
+      <main>
+        <section id="overview" class="hero">
+          <div>
+            <div class="eyebrow">BEFORE YOU SWITCH.</div>
+            <h1>Will your API<br />accept a PQC token?</h1>
+            <p class="lead">
+              Send the same token to two Spring Security profiles.<br
+                class="desktop"
+              />
+              See which requests pass, and why others are rejected.
+            </p>
+            <div class="actions">
+              <button id="interop-run" class="primary">
+                Run Spring comparison <span>↗</span></button
+              ><button id="interop-download" disabled>
+                Download HTTP results ↓
+              </button>
+            </div>
+            <p
+              class="status"
+              id="interop-status"
+              role="status"
+              aria-live="polite"
+            >
+              Ready to run. Start the lab API and compare actual HTTP responses.
+            </p>
+          </div>
+          <div class="hero-note">
+            <span class="tiny">THIS IS A LAB</span>
+            <h3>A valid signature.<br />Will the API accept it?</h3>
+            <p>Compare an RSA profile with one<br />that explicitly adds PQC verification.</p>
+            <div class="note-line">
+              <span>Protected Spring API</span><b>Actual HTTP</b>
+            </div>
+            <div class="note-line"><span>PQC verification</span><b>Custom opt-in</b></div>
+            <div class="note-line">
+              <span>Production IAM / OIDC</span><b>Not implemented</b>
+            </div>
+          </div>
+        </section>
+        <div class="scope">
+          <b>Lab scope</b
+          ><span
+            >This demo tests a local API with fresh keys and fictional users. It does not
+            scan real services or perform OIDC login. The TLS comparison is a separate
+            experiment; dashboard and Spring API requests use local HTTP.</span
+          >
+        </div>
+        <section id="interop">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">01 / SPRING SECURITY</span>
+              <h2>New signature. Actual API response.</h2>
+            </div>
+            <span class="pill" id="interop-count">HTTP checks not run</span>
+          </div>
+          <div class="interop-path" aria-label="Experiment flow">
+            <span>Sign tokens with OpenSSL</span><b>→</b>
+            <span>Verify through Spring Security</span><b>→</b>
+            <span>Compare actual HTTP responses</span>
+          </div>
+          <div class="card interop-card">
+            <div class="table-wrap">
+              <table class="interop-table">
+                <thead>
+                  <tr>
+                    <th>Valid signed token</th>
+                    <th>RSA profile <small>Nimbus verifier</small></th>
+                    <th>PQC opt-in profile <small>Custom verifier added</small></th>
+                  </tr>
+                </thead>
+                <tbody id="interop-matrix">
+                  <tr>
+                    <td>RS256 <small>Classical RSA signature</small></td>
+                    <td class="muted">Not run</td>
+                    <td class="muted">Not run</td>
+                  </tr>
+                  <tr>
+                    <td>ML-DSA-65 <small>Post-quantum signature</small></td>
+                    <td class="muted">Not run</td>
+                    <td class="muted">Not run</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="interop-insight" id="interop-insight">
+              <span class="insight-icon">↗</span>
+              <p>
+                Check both cryptographic support and the API verifier configuration.
+                Measured results appear after you run the experiment.
+              </p>
+            </div>
+            <p class="fine">
+              Both profiles apply the same issuer, audience, expiry, and header policy.
+              The PQC profile adds a custom lab verifier. It does not mean that
+              Spring supports ML-DSA automatically out of the box.
+            </p>
+          </div>
+          <div class="interop-versions" id="interop-versions">
+            <span
+              >Spring Boot, Security, Nimbus, and Java versions will appear
+              with the measured results.</span
+            >
+          </div>
+          <details class="card interop-details">
+            <summary>HTTP results: tampering, expiry, and policy <span>＋</span></summary>
+            <p class="fine">
+              A matched outcome includes both accepting valid requests and rejecting
+              invalid ones. This is not a score for system-wide quantum resistance
+              or production readiness.
+            </p>
+            <div class="table-wrap">
+              <table class="interop-results-table">
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th>Token / Profile</th>
+                    <th>Actual / Expected HTTP</th>
+                    <th>Check</th>
+                  </tr>
+                </thead>
+                <tbody id="interop-results">
+                  <tr>
+                    <td colspan="4" class="muted">Run an experiment to see results</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section id="transport">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">02 / TRANSPORT</span>
+              <h2>Which key exchange was negotiated?</h2>
+            </div>
+            <span class="muted">Actual negotiation · TLS 1.3</span>
+          </div>
+          <div class="crypto-controls">
+            <div class="actions">
+              <button id="run">Run TLS & token experiments <span>↗</span></button>
+              <button id="download" disabled>Download crypto results ↓</button>
+            </div>
+            <p class="status" id="status" role="status" aria-live="polite">
+              Not run yet. The setup below will be replaced with measured results.
+            </p>
+          </div>
+          <div class="path">
+            <div>
+              <span class="path-icon">◉</span><b>Rust client</b
+              ><small>Certificate & hostname validation</small>
+            </div>
+            <span class="connector">⟷</span>
+            <div>
+              <span class="path-icon">⇄</span><b>Loopback TLS</b
+              ><small>127.0.0.1 · Ephemeral ports</small>
+            </div>
+            <span class="connector">⟷</span>
+            <div>
+              <span class="path-icon">▣</span><b>Rust server</b
+              ><small>Verified application round trip</small>
+            </div>
+          </div>
+          <div class="two-col" id="tls-cards">
+            <article class="card">
+              <div class="card-top">
+                <span class="tag">CLASSICAL</span><span class="muted">A</span>
+              </div>
+              <h3>X25519</h3>
+              <p>Classical key agreement.</p>
+              <div class="metric">— <small>ms</small></div>
+              <span class="muted">Waiting for measurement</span>
+            </article>
+            <article class="card accent">
+              <div class="card-top">
+                <span class="tag green">HYBRID PQC</span
+                ><span class="muted">B</span>
+              </div>
+              <h3>X25519 + ML-KEM-768</h3>
+              <p>Combines classical and post-quantum key agreement.</p>
+              <div class="metric">— <small>ms</small></div>
+              <span class="muted">Waiting for measurement</span>
+            </article>
+          </div>
+          <div class="certificate" id="cert">
+            <span>◇</span>
+            <div>
+              <b>Certificate authentication is a separate layer.</b>
+              <p>
+                This experiment uses classical ECDSA certificates. A successful hybrid
+                key exchange does not make the certificate quantum-resistant.
+              </p>
+            </div>
+            <span class="badge amber">Classical signatures</span>
+          </div>
+        </section>
+        <section id="tokens">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">03 / SIGNATURE</span>
+              <h2>Same claims. Different signatures.</h2>
+            </div>
+            <span class="muted">Fictional users · OpenSSL</span>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Algorithm</th>
+                    <th>JWT size</th>
+                    <th>Signature size</th>
+                    <th>Signing time</th>
+                    <th>Verification time</th>
+                    <th>Result</th>
+                  </tr>
+                </thead>
+                <tbody id="token-rows">
+                  <tr>
+                    <td>Ed25519</td>
+                    <td colspan="5" class="muted">Not run</td>
+                  </tr>
+                  <tr>
+                    <td>ML-DSA-65</td>
+                    <td colspan="5" class="muted">Not run</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fine">
+              Timings are a single run on this computer. Token measurements include
+              OpenSSL process startup and file I/O; they are not pure algorithm
+              benchmarks.
+            </p>
+          </div>
+          <details class="card token-detail">
+            <summary>Inspect sample tokens and claims <span>＋</span></summary>
+            <div class="token-toolbar">
+              <label for="algorithm">Select a token</label
+              ><select id="algorithm" disabled>
+                <option>Run first to select</option></select
+              ><button id="copy" disabled>Copy token</button>
+            </div>
+            <pre id="claims">The signed fictional claims will appear after a run.</pre>
+            <textarea
+              id="jwt"
+              readonly
+              aria-label="Signed sample JWT"
+              placeholder="A real signed token for this local experiment"
+            ></textarea>
+            <p class="fine">
+              Each run generates fresh keys and deletes the private key files before
+              returning. These sample tokens are not login credentials for external services.
+            </p>
+          </details>
+        </section>
+        <section id="checks">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">04 / CRYPTO CHECKS</span>
+              <h2>Do invalid inputs get rejected?</h2>
+            </div>
+            <span id="check-count" class="pill">Checks not run</span>
+          </div>
+          <div class="card" id="check-list">
+            <p class="muted">
+              Run the experiments to see actual token-tampering, invalid-claims,
+              and TLS compatibility checks.
+            </p>
+          </div>
+        </section>
+        <footer>
+          <div>
+            <b>PQC AUTH LAB</b>
+            <p>
+              A developer lab for authentication migration. Not security-audited,
+              FIPS-certified, or production-ready.
+            </p>
+          </div>
+          <div class="sources">
+            <a
+              href="https://www.rfc-editor.org/rfc/rfc9964.html"
+              target="_blank"
+              rel="noreferrer"
+              >RFC 9964 ↗</a
+            ><a
+              href="https://csrc.nist.gov/pubs/fips/203/final"
+              target="_blank"
+              rel="noreferrer"
+              >ML-KEM standard ↗</a
+            ><a
+              href="https://csrc.nist.gov/pubs/fips/204/final"
+              target="_blank"
+              rel="noreferrer"
+              >ML-DSA standard ↗</a
+            >
+          </div>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

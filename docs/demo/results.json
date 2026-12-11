@@ -1,0 +1,557 @@
+{
+  "recorded": true,
+  "recorded_at": 1796919638,
+  "summary": {
+    "passed": 54,
+    "total": 54
+  },
+  "versions": {
+    "java": "25.0.4.1",
+    "nimbus": "10.9.1",
+    "pqc_provider": "SUN",
+    "spring_boot": "4.2.0",
+    "spring_security": "7.2.0"
+  },
+  "results": [
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "valid",
+      "status": 200,
+      "expected_status": 200,
+      "reason": "authenticated",
+      "expected_reason": "authenticated",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "valid",
+      "status": 200,
+      "expected_status": 200,
+      "reason": "authenticated",
+      "expected_reason": "authenticated",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "signature_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "signature_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "payload_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "payload_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "wrong_key",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "wrong_key",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature_or_format",
+      "expected_reason": "signature_or_format",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "expired",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "expired",
+      "expected_reason": "expired",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "expired",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "expired",
+      "expected_reason": "expired",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "wrong_issuer",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "issuer",
+      "expected_reason": "issuer",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "wrong_issuer",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "issuer",
+      "expected_reason": "issuer",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "wrong_audience",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "audience",
+      "expected_reason": "audience",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "wrong_audience",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "audience",
+      "expected_reason": "audience",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "future_issued_at",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "future_issued_at",
+      "expected_reason": "future_issued_at",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "future_issued_at",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "future_issued_at",
+      "expected_reason": "future_issued_at",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "future_not_before",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "not_yet_valid",
+      "expected_reason": "not_yet_valid",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "future_not_before",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "not_yet_valid",
+      "expected_reason": "not_yet_valid",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "missing_expiry",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "invalid_exp",
+      "expected_reason": "invalid_exp",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "missing_expiry",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "invalid_exp",
+      "expected_reason": "invalid_exp",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "wrong_kid",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unknown_key_id",
+      "expected_reason": "unknown_key_id",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "wrong_kid",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unknown_key_id",
+      "expected_reason": "unknown_key_id",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "unknown_critical_header",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "header_policy",
+      "expected_reason": "header_policy",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "unknown_critical_header",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "header_policy",
+      "expected_reason": "header_policy",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "legacy",
+      "scenario": "none_algorithm",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "RS256",
+      "profile": "pqc",
+      "scenario": "none_algorithm",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "valid",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "valid",
+      "status": 200,
+      "expected_status": 200,
+      "reason": "authenticated",
+      "expected_reason": "authenticated",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "signature_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "signature_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature",
+      "expected_reason": "signature",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "payload_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "payload_tamper",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature",
+      "expected_reason": "signature",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "wrong_key",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "wrong_key",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "signature",
+      "expected_reason": "signature",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "expired",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "expired",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "expired",
+      "expected_reason": "expired",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "wrong_issuer",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "wrong_issuer",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "issuer",
+      "expected_reason": "issuer",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "wrong_audience",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "wrong_audience",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "audience",
+      "expected_reason": "audience",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "future_issued_at",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "future_issued_at",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "future_issued_at",
+      "expected_reason": "future_issued_at",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "future_not_before",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "future_not_before",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "not_yet_valid",
+      "expected_reason": "not_yet_valid",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "missing_expiry",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "missing_expiry",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "invalid_exp",
+      "expected_reason": "invalid_exp",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "wrong_kid",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "wrong_kid",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unknown_key_id",
+      "expected_reason": "unknown_key_id",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "unknown_critical_header",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "unknown_critical_header",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "header_policy",
+      "expected_reason": "header_policy",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "legacy",
+      "scenario": "none_algorithm",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "profile": "pqc",
+      "scenario": "none_algorithm",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "unsupported_algorithm",
+      "expected_reason": "unsupported_algorithm",
+      "passed": true
+    },
+    {
+      "algorithm": "none",
+      "profile": "legacy",
+      "scenario": "missing_token",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "missing_or_invalid_bearer",
+      "expected_reason": "missing_or_invalid_bearer",
+      "passed": true
+    },
+    {
+      "algorithm": "none",
+      "profile": "pqc",
+      "scenario": "missing_token",
+      "status": 401,
+      "expected_status": 401,
+      "reason": "missing_or_invalid_bearer",
+      "expected_reason": "missing_or_invalid_bearer",
+      "passed": true
+    }
+  ]
+}
