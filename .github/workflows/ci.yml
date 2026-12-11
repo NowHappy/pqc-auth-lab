@@ -61,7 +61,7 @@ jobs:
           cargo clippy --locked --all-targets -- -D warnings
           cargo test --locked
       - name: Spring unit tests with locked and verified dependencies
-        run: ./spring-consumer/gradlew -p spring-consumer --no-daemon --console=plain --dependency-verification strict test bootJar
+        run: ./spring-consumer/gradlew -p spring-consumer --no-daemon --console=plain --max-workers=2 --dependency-verification strict test bootJar
       - name: Verify CLI and 54 real Spring HTTP outcomes
         run: |
           mkdir -p evidence/ci
@@ -126,3 +126,4 @@ jobs:
             evidence/ci/
             evidence/spring-interop-report.json
             spring-consumer/build/test-results/test/
+            spring-consumer/build/reports/dependency-verification/
