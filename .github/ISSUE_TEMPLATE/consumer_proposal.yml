@@ -1,0 +1,21 @@
+name: Consumer or version proposal
+description: Propose a concrete JWT consumer or compatibility boundary.
+body:
+  - type: input
+    id: consumer
+    attributes:
+      label: Consumer and version
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Integration question
+      description: What decision would a reproducible result help you make?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Expected configuration and evidence
+      description: Link primary documentation and describe positive controls and rejection cases.

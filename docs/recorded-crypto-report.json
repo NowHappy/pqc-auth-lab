@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "scope": "Local loopback TLS and independent sample JWT verification. Not an OIDC provider, end-to-end login, production IAM or FIPS-certified product.",
+  "timestamp_unix": 1796915853,
+  "tls": {
+    "cases": [
+      {
+        "cipher_suite": "TLS13_AES_256_GCM_SHA384",
+        "client_handshake_bytes_received": 665,
+        "client_handshake_bytes_sent": 312,
+        "handshake_ms": 0.740291,
+        "id": "classical",
+        "negotiated_group": "X25519",
+        "protocol": "TLSv1_3",
+        "request_round_trip_verified": true
+      },
+      {
+        "cipher_suite": "TLS13_AES_256_GCM_SHA384",
+        "client_handshake_bytes_received": 1753,
+        "client_handshake_bytes_sent": 1496,
+        "handshake_ms": 1.599792,
+        "id": "hybrid",
+        "negotiated_group": "X25519MLKEM768",
+        "protocol": "TLSv1_3",
+        "request_round_trip_verified": true
+      }
+    ],
+    "certificate_algorithm": "ECDSA P-256 / SHA-256 (classical)",
+    "certificate_validation": "Explicit ephemeral localhost trust root; hostname verified by rustls",
+    "engine": "rustls / aws-lc-rs",
+    "limitation": "PQC key exchange only. Certificate signatures remain classical. Single loopback measurements include scheduling and are not production benchmarks. No client certificate authentication or real identity login is performed.",
+    "negative_tests": [
+      {
+        "error": "client: received fatal alert: HandshakeFailure; server: peer is incompatible: NoKxGroupsInCommon",
+        "id": "no_shared_group",
+        "passed": true
+      },
+      {
+        "error": "client: invalid peer certificate: certificate not valid for name \"wrong-host.invalid\"; certificate is only valid for DnsName(\"localhost\"); server: unexpected end of file",
+        "id": "hostname_mismatch",
+        "passed": true
+      }
+    ],
+    "transport": "actual TCP on 127.0.0.1, ephemeral ports"
+  },
+  "tokens": {
+    "algorithms": [
+      {
+        "algorithm": "Ed25519",
+        "all_checks_passed": true,
+        "available": true,
+        "checks": [
+          {
+            "detail": "Accepted; expected Accepted",
+            "name": "valid_signature_and_claims",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"signature\"); expected Rejected(\"signature\")",
+            "name": "signature_tamper_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"signature\"); expected Rejected(\"signature\")",
+            "name": "payload_tamper_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"expiry\"); expected Rejected(\"expiry\")",
+            "name": "expired_token_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"issuer\"); expected Rejected(\"issuer\")",
+            "name": "wrong_issuer_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"audience\"); expected Rejected(\"audience\")",
+            "name": "wrong_audience_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"issued_at\"); expected Rejected(\"issued_at\")",
+            "name": "future_issued_at_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"algorithm\"); expected Rejected(\"algorithm\")",
+            "name": "unsupported_algorithm_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"algorithm\"); expected Rejected(\"algorithm\")",
+            "name": "none_algorithm_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Accepted; expected Accepted",
+            "name": "classical_only_client_policy",
+            "passed": true
+          }
+        ],
+        "claims": {
+          "aud": "pqc-lab-demo",
+          "exp": 1796916153,
+          "iat": 1796915853,
+          "iss": "https://issuer.pqc-lab.invalid",
+          "sub": "fictional-demo-user"
+        },
+        "classical_only_client_accepts": true,
+        "jwt_bytes": 326,
+        "key_lifecycle": "Ephemeral per run; private directory and files; removed before returning.",
+        "keygen_ms": 7.049667,
+        "public_key_der_bytes": 44,
+        "sign_ms": 7.546834,
+        "signature_bytes": 64,
+        "verify_ms": 7.715875
+      },
+      {
+        "algorithm": "ML-DSA-65",
+        "all_checks_passed": true,
+        "available": true,
+        "checks": [
+          {
+            "detail": "Accepted; expected Accepted",
+            "name": "valid_signature_and_claims",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"signature\"); expected Rejected(\"signature\")",
+            "name": "signature_tamper_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"signature\"); expected Rejected(\"signature\")",
+            "name": "payload_tamper_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"expiry\"); expected Rejected(\"expiry\")",
+            "name": "expired_token_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"issuer\"); expected Rejected(\"issuer\")",
+            "name": "wrong_issuer_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"audience\"); expected Rejected(\"audience\")",
+            "name": "wrong_audience_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"issued_at\"); expected Rejected(\"issued_at\")",
+            "name": "future_issued_at_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"algorithm\"); expected Rejected(\"algorithm\")",
+            "name": "unsupported_algorithm_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"algorithm\"); expected Rejected(\"algorithm\")",
+            "name": "none_algorithm_rejected",
+            "passed": true
+          },
+          {
+            "detail": "Rejected(\"algorithm\"); expected Rejected(\"algorithm\")",
+            "name": "classical_only_client_policy",
+            "passed": true
+          }
+        ],
+        "claims": {
+          "aud": "pqc-lab-demo",
+          "exp": 1796916153,
+          "iat": 1796915853,
+          "iss": "https://issuer.pqc-lab.invalid",
+          "sub": "fictional-demo-user"
+        },
+        "classical_only_client_accepts": false,
+        "jwt_bytes": 4657,
+        "key_lifecycle": "Ephemeral per run; private directory and files; removed before returning.",
+        "keygen_ms": 7.674917,
+        "public_key_der_bytes": 1974,
+        "sign_ms": 7.9684170000000005,
+        "signature_bytes": 3309,
+        "verify_ms": 7.616791
+      }
+    ],
+    "limitations": [
+      "Experimental JWS lab with pinned ephemeral local keys, not a production JWT verifier or complete OIDC server.",
+      "Signatures authenticate data; JWT payloads are visible and are not encrypted.",
+      "ML-DSA support is an explicit verifier capability. Legacy consumers do not become compatible automatically.",
+      "No FIPS module certification, security audit, interoperability certification, or end-to-end quantum safety is claimed."
+    ],
+    "provider": "OpenSSL 4.1.0 23 Oct 2026 (Library: OpenSSL 4.1.0 23 Oct 2026)",
+    "provider_kind": "External OpenSSL CLI, default configured provider",
+    "sources": [
+      "https://www.rfc-editor.org/rfc/rfc9964.html",
+      "https://www.rfc-editor.org/rfc/rfc9864.html",
+      "https://docs.openssl.org/4.0/man7/EVP_SIGNATURE-ML-DSA/"
+    ],
+    "timing_note": "One local sample including process startup and file I/O. Not a cryptographic benchmark."
+  }
+}

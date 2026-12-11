@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Will your Spring Security API accept a post-quantum JWT? Explore 54 recorded HTTP outcomes, then reproduce the experiment locally.">
+  <title>PQC Auth Lab — Will your API accept it?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="wrap"><a class="brand" href="./">P<span>/</span> PQC AUTH LAB</a><a href="https://github.com/NowHappy/pqc-auth-lab">View on GitHub ↗</a></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><p class="eyebrow">BEFORE YOU SWITCH YOUR SIGNATURES</p><h1>One token.<br>Two API outcomes.</h1><p class="lead">Will your Spring Security API accept a post-quantum JWT? Send the same token to two verification profiles and inspect the actual HTTP responses.</p><div class="actions"><a class="button" href="#results">Explore the recorded run ↓</a><a class="secondary" href="https://github.com/NowHappy/pqc-auth-lab#quick-start">Run it locally ↗</a></div><p class="note">Recorded results preview. This page does not run cryptography or contact your APIs.</p></div>
+      <div class="matrix card"><p class="eyebrow">VALID SIGNATURE · SAME CLAIMS</p><h2>The receiving API matters.</h2><table><thead><tr><th>Token</th><th>RSA profile</th><th>+ PQC verifier</th></tr></thead><tbody id="matrix"><tr><td colspan="3">Loading recorded responses…</td></tr></tbody></table><p class="note">The PQC profile explicitly adds a JDK ML-DSA-65 verifier. It is a custom lab configuration, not automatic Spring support.</p></div>
+    </section>
+    <section class="strip"><div><b id="total">—</b><span>expected HTTP outcomes</span></div><div><b>2</b><span>Spring verification profiles</span></div><div><b>RSA / ML-DSA</b><span>real signatures, fictional user</span></div></section>
+    <section class="flow"><p class="eyebrow">WHAT ACTUALLY RUNS</p><h2>Sign. Send. Verify.</h2><div class="steps"><article><span>01</span><h3>Rust + OpenSSL</h3><p>Generate temporary keys and sign RS256 and ML-DSA-65 sample tokens.</p></article><article><span>02</span><h3>Spring Security</h3><p>Call two protected endpoints through the real HTTP filter chain on loopback.</p></article><article><span>03</span><h3>Check every response</h3><p>Compare the HTTP status, rejection reason and authenticated subject with the expected outcome.</p></article></div></section>
+    <section id="results"><div class="section-head"><div><p class="eyebrow">INSPECT THE EVIDENCE</p><h2>What gets accepted?</h2></div><a href="results.json" download="pqc-auth-lab-recorded-results.json">Download recorded JSON ↓</a></div><p class="note" id="recorded">Loading run metadata…</p><div class="filters"><label>Token <select id="algorithm"><option value="all">All algorithms</option><option value="RS256">RS256</option><option value="ML-DSA-65">ML-DSA-65</option><option value="none">No token</option></select></label><label>Profile <select id="profile"><option value="all">Both profiles</option><option value="legacy">RSA profile</option><option value="pqc">PQC verifier added</option></select></label><label>Scenario <select id="scenario"><option value="all">All scenarios</option><option value="valid">Valid tokens only</option><option value="negative">Rejection scenarios</option></select></label><span id="visible" role="status" aria-live="polite"></span></div><div class="table-wrap card"><table class="results"><thead><tr><th>Scenario</th><th>Token / profile</th><th>Actual / expected HTTP</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div><p class="note">An expected 401 is a successful rejection check. Passing these checks is not a whole-system security assessment.</p><div id="versions" class="versions"></div></section>
+    <section class="reproduce card"><div><p class="eyebrow">TRY IT ON YOUR MACHINE</p><h2>Bring your own result.</h2><p>Rust, JDK 25 and OpenSSL 3.5+ are required. The first run builds the Spring consumer and downloads dependencies.</p><a href="https://github.com/NowHappy/pqc-auth-lab#quick-start">Prerequisites and setup →</a></div><div><pre><code>git clone https://github.com/NowHappy/pqc-auth-lab.git
+cd pqc-auth-lab
+./run-demo.sh --interop-report</code></pre><p class="note">For the interactive local dashboard: <code>./run-demo.sh</code>, then open <code>http://127.0.0.1:8769</code>.</p></div></section>
+    <section class="scope"><h2>A focused migration experiment.</h2><p>This lab also compares classical and hybrid PQC TLS key exchange and sample token sizes. The TLS experiment uses a classical ECDSA certificate. The Spring comparison uses local HTTP. Neither demonstrates an end-to-end PQC login or a production identity provider.</p><p>Help test a different environment, propose a consumer integration, or report a reproducible mismatch.</p><a href="https://github.com/NowHappy/pqc-auth-lab/issues">Share a result or open an issue ↗</a></section>
+  </main>
+  <footer class="wrap"><span>PQC AUTH LAB · MIT · Built with assistance from OpenAI Codex</span><a href="https://github.com/NowHappy/pqc-auth-lab/blob/main/docs/verification.md">Verification notes ↗</a></footer>
+</body>
+</html>

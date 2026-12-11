@@ -1,0 +1,28 @@
+name: Reproduction or unexpected result
+description: Report an installation problem or a result that differs from the expected matrix.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS/architecture, commit, Rust, JDK and OpenSSL versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Exact commands and expected versus observed status/reason. Use fictional data only.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Remove credentials, real tokens, private keys and personal paths before posting.
+  - type: checkboxes
+    id: existing
+    attributes:
+      label: Existing reports
+      options:
+        - label: I checked existing issues for this result.
