@@ -1,0 +1,9 @@
+/target/
+/evidence/
+/spring-consumer/.gradle/
+/spring-consumer/build/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
