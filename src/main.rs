@@ -34,7 +34,9 @@ fn crypto_report_passed(report: &Value) -> bool {
     report["tls"].get("error").is_none()
         && report["tokens"].get("error").is_none()
         && cases.len() == 2
-        && cases.iter().all(|case| case["request_round_trip_verified"] == true)
+        && cases
+            .iter()
+            .all(|case| case["request_round_trip_verified"] == true)
         && negative_tests.len() == 2
         && negative_tests.iter().all(|check| check["passed"] == true)
         && algorithms.len() == 2
